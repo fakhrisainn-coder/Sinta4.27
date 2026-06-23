@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FSTT ISTN SCIENCE - Edukasi Publikasi Jurnal SINTA 4</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #0b0c10;
+            --bg-card: #1f2833;
+            --primary-orange: #ff4500;
+            --accent-orange: #ff7300;
+            --glow-white: rgba(255, 255, 255, 0.95);
+            --text-light: #f1f5f9;
+            --text-dark: #0f172a;
+            --text-muted: #94a3b8;
+            --border-color: #2d3748;
+            --card-shadow: 0 10px 30px -5px rgba(255, 69, 0, 0.15), 0 0 15px rgba(255, 255, 255, 0.05);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .light-mode {
+            --bg-main: #f8fafc;
+            --bg-card: #ffffff;
+            --primary-orange: #e63900;
+            --accent-orange: #ff5500;
+            --glow-white: rgba(255, 255, 255, 0.95);
+            --text-light: #1e293b;
+            --text-dark: #ffffff;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --card-shadow: 0 10px 30px -5px rgba(230, 57, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-light);
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(11, 12, 16, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid var(--primary-orange);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .light-mode .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-logo span {
+            color: var(--primary-orange);
+            text-shadow: 0 0 15px var(--primary-orange);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-light);
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--primary-orange);
+            background: rgba(255, 69, 0, 0.08);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: 2px solid var(--primary-orange);
+            padding: 8px 14px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            transition: var(--transition);
+            box-shadow: 0 0 10px rgba(255,69,0,0.2);
+        }
+
+        .theme-toggle:hover {
+            background-color: var(--primary-orange);
+            color: #ffffff;
+            box-shadow: 0 0 15px var(--glow-white), 0 0 20px var(--primary-orange);
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            background: linear-gradient(135deg, #000000 0%, #121212 50%, #2c1000 100%);
+            color: #ffffff;
+            padding: 120px 20px;
+            text-align: center;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 40%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 500px;
+            height: 300px;
+            background: radial-gradient(circle, var(--glow-white) 0%, transparent 60%);
+            opacity: 0.18;
+            filter: blur(50px);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .badge-pkl {
+            display: inline-block;
+            background: linear-gradient(90deg, #1f2833, #000000);
+            color: #ffffff;
+            font-weight: 700;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            box-shadow: 0 0 15px var(--glow-white);
+            border: 2px solid var(--primary-orange);
+        }
+
+        .hero h1 {
+            font-size: 3.4rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            letter-spacing: -0.02em;
+            text-shadow: 0 2px 15px rgba(0,0,0,0.8);
+        }
+
+        .hero h1 span {
+            background: linear-gradient(to right, #ff4500, #ffaa00, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(255,69,0,0.4));
+        }
+
+        .hero p.subtitle {
+            font-size: 1.35rem;
+            color: #cbd5e1;
+            margin-bottom: 35px;
+            font-weight: 500;
+        }
+
+        .hero-meta {
+            background: rgba(31, 40, 51, 0.7);
+            border: 1px solid rgba(255, 69, 0, 0.3);
+            padding: 20px 30px;
+            border-radius: 14px;
+            display: inline-block;
+            backdrop-filter: blur(8px);
+            margin-bottom: 40px;
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.05), inset 0 0 15px rgba(255, 255, 255, 0.1);
+            text-align: left;
+        }
+
+        .hero-meta p {
+            font-size: 0.95rem;
+            margin: 6px 0;
+            color: #e2e8f0;
+        }
+
+        .hero-meta strong {
+            color: var(--accent-orange);
+            text-shadow: 0 0 8px rgba(255,115,0,0.3);
+        }
+
+        .btn {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--primary-orange), var(--accent-orange));
+            color: #ffffff;
+            font-weight: 700;
+            padding: 15px 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(255, 69, 0, 0.4);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(255, 69, 0, 0.6), 0 0 15px var(--glow-white);
+        }
+
+        /* Container Setup */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            color: var(--text-light);
+            margin-bottom: 12px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header h2::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-orange), var(--glow-white));
+            margin: 10px auto 0;
+            border-radius: 2px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        /* Disclaimer Box */
+        .disclaimer-box {
+            background-color: #2a1105;
+            border-left: 6px solid var(--primary-orange);
+            padding: 24px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            color: #ffd0b3;
+            font-weight: 500;
+            box-shadow: 0 4px 20px rgba(255,69,0,0.1);
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        .light-mode .disclaimer-box {
+            background-color: #fff7ed;
+            color: #9a3412;
+            border-left-color: var(--primary-orange);
+        }
+
+        .disclaimer-box h4 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: #ff8040;
+        }
+        .light-mode .disclaimer-box h4 {
+            color: #ea580c;
+        }
+
+        /* About Section */
+        .about-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 60px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 2.5fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+            .about-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.4rem; }
+        }
+
+        .about-text h3 {
+            font-size: 1.7rem;
+            margin-bottom: 15px;
+            color: var(--primary-orange);
+        }
+
+        /* Controls: Search and Filter */
+        .controls-wrapper {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: var(--card-shadow);
+            margin-bottom: 35px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 16px 22px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            background-color: var(--bg-main);
+            color: var(--text-light);
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary-orange);
+            box-shadow: 0 0 0 4px rgba(255, 69, 0, 0.25), 0 0 10px var(--glow-white);
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: linear-gradient(135deg, var(--primary-orange), var(--accent-orange));
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(255, 69, 0, 0.4), 0 0 8px var(--glow-white);
+        }
+
+        /* Journal Grid & Cards */
+        .journal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 30px;
+        }
+
+        .journal-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .journal-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-orange);
+            box-shadow: 0 20px 35px rgba(255, 69, 0, 0.2), 0 0 15px rgba(255, 255, 255, 0.1);
+        }
+
+        .journal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-orange), #ffffff, var(--accent-orange));
+        }
+
+        .journal-sinta {
+            display: inline-block;
+            background: linear-gradient(135deg, #2d1500, #401000);
+            color: #ffaa66;
+            font-weight: 800;
+            font-size: 0.75rem;
+            padding: 5px 14px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border: 1px solid rgba(255, 69, 0, 0.3);
+        }
+        .light-mode .journal-sinta {
+            background: #ffedd5;
+            color: #c2410c;
+        }
+
+        .journal-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .journal-info-item {
+            font-size: 0.9rem;
+            margin-bottom: 14px;
+        }
+
+        .journal-info-item strong {
+            color: var(--primary-orange);
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .scope-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .scope-tag {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            border-radius: 4px;
+            color: var(--text-light);
+        }
+
+        .apc-badge {
+            display: inline-block;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 4px 12px;
+            border-radius: 6px;
+        }
+
+        .apc-free { background-color: #064e3b; color: #34d399; border: 1px solid #059669; }
+        .apc-paid { background-color: #7f1d1d; color: #fca5a5; border: 1px solid #dc2626; }
+        
+        .light-mode .apc-free { background-color: #dcfce7; color: #166534; border: none; }
+        .light-mode .apc-paid { background-color: #fee2e2; color: #991b1b; border: none; }
+
+        .verification-text {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-style: italic;
+            border-top: 1px dashed var(--border-color);
+            padding-top: 12px;
+            margin-top: 15px;
+        }
+
+        .journal-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-sm {
+            padding: 10px 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: 6px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .btn-visit {
+            background-color: var(--primary-orange);
+            color: #ffffff;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .btn-visit:hover {
+            background-color: var(--accent-orange);
+            box-shadow: 0 0 10px var(--glow-white);
+        }
+        .btn-sinta {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            color: var(--text-light);
+        }
+        .btn-sinta:hover {
+            background-color: var(--border-color);
+        }
+
+        /* Edukasi Section */
+        .edu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .edu-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .edu-card h3 {
+            color: var(--primary-orange);
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+
+        /* Tips Section */
+        .tips-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        @media (max-width: 768px) {
+            .tips-list { grid-template-columns: 1fr; }
+        }
+
+        .tip-item {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 22px;
+            display: flex;
+            gap: 18px;
+        }
+
+        .tip-number {
+            background: linear-gradient(135deg, var(--primary-orange), var(--accent-orange));
+            color: #ffffff;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(255,69,0,0.3), 0 0 8px var(--glow-white);
+        }
+
+        /* Footer & Back to top */
+        footer {
+            background-color: #000000;
+            color: #cbd5e1;
+            padding: 50px 20px;
+            text-align: center;
+            border-top: 3px solid var(--primary-orange);
+            margin-top: 80px;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, var(--primary-orange), var(--accent-orange));
+            color: #ffffff;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255,69,0,0.4);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255,69,0,0.6), 0 0 10px var(--glow-white);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">⚡ FSTT ISTN <span>SCIENCE</span></a>
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link">Beranda</a></li>
+                <li><a href="#tentang" class="nav-link">Tentang</a></li>
+                <li><a href="#daftar-jurnal" class="nav-link">Daftar Jurnal</a></li>
+                <li><a href="#edukasi" class="nav-link">Edukasi APC</a></li>
+                <li><a href="#tips" class="nav-link">Tips Submit</a></li>
+                <li><button class="theme-toggle" onclick="toggleDarkMode()">🌓 Mode</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <span class="badge-pkl">Hasil Karya PKL SMK AL-MUHTADIN di Labkom FSTT ISTN</span>
+            <h1>FSTT ISTN <span>SCIENCE</span> (TIF, SI, Fisika, Matematika)</h1>
+            <p class="subtitle">Edukasi Publikasi Ilmiah: Jurnal SINTA LEVEL 4, Scope, dan APC</p>
+            
+            <div class="hero-meta">
+                <p>🚀 Karya Digital Oleh: <strong>Fahri Husain</strong> (Siswa SMK Al-Muhtadin)</p>
+                <p>💡 Dosen Pembimbing PKL: <strong>Riadi Marta Dinata</strong></p>
+                <p>📍 Tempat Pelaksanaan: <strong>Laboratorium Komputer FSTT ISTN</strong></p>
+            </div>
+            <br>
+            <div>
+                <a href="#daftar-jurnal" class="btn">🔥 Jelajahi Daftar Jurnal</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="disclaimer-box" id="disclaimer">
+            <h4>⚠️ Peringatan Akademik & Disclaimer Penting</h4>
+            <p>Informasi APC, scope, dan status akreditasi dapat berubah sewaktu-waktu. Website ini hanya media edukasi, bukan sumber resmi akreditasi atau biaya publikasi. Penulis wajib memverifikasi ulang melalui laman resmi jurnal dan portal SINTA sebelum melakukan submit artikel. Data perlu diverifikasi ulang melalui website resmi jurnal. APC dapat berubah sewaktu-waktu.</p>
+        </div>
+
+        <section id="tentang" class="about-card">
+            <div class="about-grid">
+                <div class="about-text">
+                    <h3>Tentang Pengembangan Web Edukasi</h3>
+                    <p>Website ini dikembangkan sebagai visualisasi nyata proyek Praktek Kerja Lapangan (PKL) dalam rancang bangun portal edukasi akademik di lingkungan FSTT ISTN. Sistem dirancang untuk membantu rekan mahasiswa, siswa PKL, dan akademisi dalam menavigasi berkala ilmiah secara aman, efektif, dan berbasis data yang valid.</p>
+                    <p style="margin-top: 12px;"><strong>Tujuan Utama:</strong> Membantu siswa/mahasiswa memahami pemilihan jurnal ilmiah berdasarkan kesesuaian bidang keilmuan, pembacaan scope, akses link resmi, dan estimasi pengelolaan biaya publikasi (APC).</p>
+                </div>
+                <div style="text-align: center; font-size: 5rem; filter: drop-shadow(0 0 15px var(--primary-orange));">
+                    🚀
+                </div>
+            </div>
+        </section>
+
+        <section id="daftar-jurnal">
+            <div class="section-header">
+                <h2>Database Edukasi Jurnal Target SINTA 4</h2>
+                <p>Gunakan fitur pencarian dinamis atau saringan kategori di bawah ini untuk mengamati karakteristik jurnal.</p>
+            </div>
+
+            <div class="controls-wrapper">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="🔍 Cari nama jurnal, kata kunci scope, atau topik kecocokan riset..." onkeyup="filterJournals()">
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterCategory('all', this)">Semua Bidang</button>
+                    <button class="filter-btn" onclick="filterCategory('Informatika', this)">Informatika & Komputer</button>
+                    <button class="filter-btn" onclick="filterCategory('Sistem Informasi', this)">Sistem Informasi</button>
+                    <button class="filter-btn" onclick="filterCategory('Pendidikan', this)">Pendidikan & Perpustakaan</button>
+                    <button class="filter-btn" onclick="filterCategory('Teknik', this)">Teknik & Sains Terapan</button>
+                    <button class="filter-btn" onclick="filterCategory('Sosial', this)">Sosial & Humaniora</button>
+                </div>
+            </div>
+
+            <div class="journal-grid" id="journalGrid">
+                </div>
+        </section>
+
+        <section id="edukasi" style="margin-top: 80px;">
+            <div class="section-header">
+                <h2>Literasi Dasar Publikasi Ilmiah</h2>
+                <p>Pahami instrumen penting berikut sebelum melangkah ke proses pengiriman naskah.</p>
+            </div>
+
+            <div class="edu-grid">
+                <div class="edu-card">
+                    <h3>1. Apa itu Jurnal SINTA 4?</h3>
+                    <p>SINTA Level 4 melambangkan klaster peringkat akreditasi jurnal nasional Indonesia yang dinilai memiliki kualitas tata kelola sangat baik berdasarkan penilaian berkala dalam platform Science and Technology Index Kemendikbudristek.</p>
+                </div>
+                <div class="edu-card">
+                    <h3>2. Bagaimana Membaca Scope Jurnal?</h3>
+                    <p>Scope (Ruang Lingkup) adalah petunjuk batasan topik ilmiah yang bersedia diterbitkan oleh dewan editor. Jika artikel keluar dari scope jurnal, naskah akan ditolak secara instan (*Desk Reject*).</p>
+                </div>
+                <div class="edu-card">
+                    <h3>3. Apa itu Biaya APC?</h3>
+                    <p>APC atau *Article Processing Charge* adalah biaya pengelolaan yang dibebankan penerbit untuk proses penelaahan sejawat (*peer-review*), penataan letak (*layouting*), dan pemeliharaan server akses terbuka.</p>
+                </div>
+            </div>
+
+            <div class="about-card" style="background: linear-gradient(135deg, var(--bg-card), #2a1100); border-left: 5px solid var(--primary-orange);">
+                <h4 style="color:var(--primary-orange); margin-bottom: 12px;">📊 Pemetaan Ragam Kebijakan Finansial APC Jurnal:</h4>
+                <ul style="margin-left: 20px; font-size: 0.95rem; line-height: 1.8;">
+                    <li><strong>Gratis / Free:</strong> Seluruh biaya penerbitan disubsidi penuh oleh universitas atau lembaga penaungnya.</li>
+                    <li><strong>Berbayar:</strong> Penulis mentransfer nominal investasi publikasi tertentu setelah naskah dinyatakan diterima (*Accepted*).</li>
+                    <li><strong>Waiver System:</strong> Fasilitas pembebasan atau diskon biaya bagi jurnalis akademik dengan keterbatasan finansial terbukti.</li>
+                    <li><strong>Tidak Dicantumkan Eksplisit:</strong> Memerlukan korespondensi email langsung dengan editor juri sebelum melakukan unggah dokumen.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="tips" style="margin-top: 80px;">
+            <div class="section-header">
+                <h2>Alur Strategis & Tips Sukses Melakukan Submit</h2>
+                <p>Ikuti kiat taktis ini demi meminimalkan kesalahan umum para penulis pemula.</p>
+            </div>
+
+            <div class="tips-list">
+                <div class="tip-item">
+                    <div class="tip-number">1</div>
+                    <div>
+                        <h4 style="color:var(--primary-orange); margin-bottom:4px;">Kesesuaian Target Scope</h4>
+                        <p style="font-size:0.9rem; color:var(--text-muted);">Lakukan pencocokan kata kunci naskah Anda dengan sub-bidang utama yang tertera pada profil dewan redaksi jurnal.</p>
+                    </div>
+                </div>
+                <div class="tip-item">
+                    <div class="tip-number">2</div>
+                    <div>
+                        <h4 style="color:var(--primary-orange); margin-bottom:4px;">Gunakan Template Resmi</h4>
+                        <p style="font-size:0.9rem; color:var(--text-muted);">Unduh dokumen *Template.docx* dari situs jurnal tersebut. Sesuaikan margin, jenis huruf, dan gaya sitasi (APA/IEEE) secara presisi.</p>
+                    </div>
+                </div>
+                <div class="tip-item">
+                    <div class="tip-number">3</div>
+                    <div>
+                        <h4 style="color:var(--primary-orange); margin-bottom:4px;">Analisis Frekuensi Terbitan</h4>
+                        <p style="font-size:0.9rem; color:var(--text-muted);">Perhatikan bulan keluaran berkala. Jurnal dengan frekuensi terbit tinggi (misal 4-6 kali setahun) berpotensi memproses naskah lebih gesit.</p>
+                    </div>
+                </div>
+                <div class="tip-item">
+                    <div class="tip-number">4</div>
+                    <div>
+                        <h4 style="color:var(--primary-orange); margin-bottom:4px;">Wajib Verifikasi Biaya Langsung</h4>
+                        <p style="font-size:0.9rem; color:var(--text-muted);">Mengapa penulis perlu memverifikasi APC langsung dari website resmi jurnal? Untuk menghindari penipuan atau tagihan tidak terduga di akhir proses peninjauan.</p>
+                    </div>
+                </div>
+                <div class="tip-item">
+                    <div class="tip-number">5</div>
+                    <div>
+                        <h4 style="color:var(--primary-orange); margin-bottom:4px;">Proteksi Jurnal Predator & Website Tiruan</h4>
+                        <p style="font-size:0.9rem; color:var(--text-muted);">Selalu telusuri tautan masuk dari pangkalan data kredibel seperti SINTA Kemendikbudristek untuk menghindari perangkap situs kloningan.</p>
+                    </div>
+                </div>
+                <div class="tip-item">
+                    <div class="tip-number">6</div>
+                    <div>
+                        <h4 style="color:var(--primary-orange); margin-bottom:4px;">Etika Publikasi Tunggal</h4>
+                        <p style="font-size:0.9rem; color:var(--text-muted);">Dilarang keras mensubmit satu artikel yang sama ke beberapa jurnal sekaligus karena merupakan pelanggaran berat integritas ilmiah.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="back-to-top" id="backToTop" onclick="scrollToTop()">▲</div>
+
+    <footer>
+        <p>© 2026 FSTT ISTN SCIENCE — Karya PKL Penulis di atas di Labkom FSTT ISTN. Bimbingan: Riadi Marta Dinata.</p>
+        <p style="font-size:0.8rem; opacity:0.6; margin-top:5px;">Aplikasi Edukasi Kompilasi Jurnal SINTA 4 | Dibuat oleh Fahri Husain (SMK Al-Muhtadin Bogor)</p>
+    </footer>
+
+    <script>
+        // Repositori Data Jurnal SINTA 4 Hasil Eksplorasi Data Resmi Penulis
+        const journalDatabase = [
+            {
+                name: "Abdi Masyarakat UIKA",
+                url: "https://pkm.uika-bogor.ac.id/index.php/amk/about",
+                sintaUrl: "https://sinta.kemdikbud.go.id/",
+                categories: ["Sosial", "Pendidikan"],
+                apc: "Gratis (Qallme)",
+                apcType: "free",
+                apcNote: "Bebas biaya penerbitan berdasarkan kebijakan saat ini.",
+                scopes: ["Health (Kesehatan)", "Social (Sosial)", "Humanities (Humaniora)", "Pengabdian Masyarakat"],
+                topics: "Sosialisasi Teknologi, Edukasi Kesehatan, Pendampingan Masyarakat Sosial",
+                months: "Maret, Juni, September, Desember"
+            },
+            {
+                name: "JTT (Jurnal Teknologi Terpadu)",
+                url: "http://jurnal.poltekba.ac.id/index.php/jtt",
+                sintaUrl: "https://sinta.kemdikbud.go.id/",
+                categories: ["Informatika", "Teknik"],
+                apc: "Gratis (Qallme)",
+                apcType: "free",
+                apcNote: "Kebijakan bebas biaya publikasi naskah.",
+                scopes: ["Mechanical Engineering", "Electrical Engineering", "Civil Engineering", "Informatics Engineering", "Telecommunication Engineering"],
+                topics: "Rekayasa Perangkat Lunak, Jaringan Komputer, Jaringan Komunikasi, Elektronika Terpadu",
+                months: "April, Oktober"
+            },
+            {
+                name: "Menara Ilmu: Jurnal Penelitian dan Kajian Ilmiah",
+                url: "https://jurnal.umsb.ac.id/index.php/menarailmu/index",
+                sintaUrl: "https://sinta.kemdikbud.go.id/",
+                categories: ["Teknik", "Sosial", "Pendidikan"],
+                apc: "Rp 750.000,- (IDR)",
+                apcType: "paid",
+                apcNote: "Article Publication Fee resmi tercantum: 750,000 IDR.",
+                scopes: ["Exact Sciences (Sains Eksakta)", "Education / Social Sciences", "Islamic Religion"],
+                topics: "Sains Dasar Komputasi, Studi Sosial-Edukasi, Kajian Agama Terapan",
+                months: "Januari, April"
+            },
+            {
+                name: "ALVEOLI: Jurnal Pendidikan Biologi",
+                url: "https://alveoli.uinkhas.ac.id/index.php/alv",
+                sintaUrl: "https://sinta.kemdikbud.go.id/",
+                categories: ["Pendidikan"],
+                apc: "Gratis (Qallme)",
+                apcType: "free",
+                apcNote: "Bebas biaya publikasi tertera pada laman kelola.",
+                scopes: ["Pembelajaran Biologi terintegrasi Islam", "Kurikulum Biologi", "Teknologi Pendidikan Biologi", "Media Pembelajaran"],
+                topics: "Teknologi Edukasi Sains, Pembuatan Media Pembelajaran Berbasis Web, Inovasi Kelas Daring",
+                months: "Juni, Desember"
+            },
+            {
+                name: "Sainmatika: Jurnal Ilmiah Matematika dan Ilmu Pengetahuan Alam",
+                url: "https://jurnal.univpgri-palembang.ac.id/index.php/sainmatika/index",
+                sintaUrl: "https://sinta.kemdikbud.go.id/",
+                categories: ["Teknik", "Informatika"],
+                apc: "Rp 500.000,- (IDR)",
+                apcType: "paid",
+                apcNote: "Biaya Pemrosesan Publikasi: 500,000.00 IDR.",
+                scopes: ["Mathematics (Matematika)", "Chemistry", "Physics", "Biology"],
+                topics: "Matematika Komputasi, Algoritma Fisika, Simulasi Numerik",
+                months: "Februari, Desember"
+            },
+            {
+                name: "BIBLIOTIKA: Jurnal Kajian Perpustakaan dan Informasi",
+                url: "https://journal2.um.ac.id/index.php/bibliotika",
+                sintaUrl: "https://sinta.kemdikbud.go.id/",
+                categories: ["Pendidikan", "Sistem Informasi"],
+                apc: "Rp 300.000,- (IDR)",
+                apcType: "paid",
+                apcNote: "Biaya Cetak/Penerbitan Tertera: 300,000.00 IDR.",
+                scopes: ["Library Management", "Information Services", "Media & Information Literacy", "Knowledge Management", "Digital Library & Repositories"],
+                topics: "Sistem Informasi Perpustakaan Digital, Manajemen Repositori Data, Literasi Informasi",
+                months: "Tidak Ditentukan Eksplisit / Berkelanjutan"
+            },
+            {
+                name: "JURNAL ILMIAH MEDIA SISFO",
+                url: "https://ejournal.unama.ac.id/index.php/mediasisfo",
+                sintaUrl: "https://sinta.kemdikbud.go.id/",
+                categories: ["Informatika", "Sistem Informasi"],
+                apc: "Rp 450.000,- (IDR)",
+                apcType: "paid",
+                apcNote: "Biaya Penerbitan Artikel: 450,000.00 IDR.",
+                scopes: ["Decision Support System (SPK)", "Geographic Information System (SIG)", "Enterprise Information Systems (ERP)", "Information System Security", "Data Mining & Knowledge Based Systems", "Multimedia"],
+                topics: "Sistem Pendukung Keputusan, GIS Wilayah, Keamanan Jaringan Komputer, Penggalian Data (Data Mining)",
+                months: "April, November"
+            },
+            {
+                name: "The International Journal (IJATR Polban)",
+                url: "https://ijatr.polban.ac.id/ijatr/about",
+                sintaUrl: "https://sinta.kemdikbud.go.id/",
+                categories: ["Teknik", "Informatika"],
+                apc: "Gratis (Qallme)",
+                apcType: "free",
+                apcNote: "Terbaca bebas biaya saat ini. Penulis wajib memverifikasi ulang perubahan regulasi.",
+                scopes: ["Mechanical Engineering", "Information and Electronic Engineering", "Chemical Engineering", "Energy Engineering", "Civil Engineering"],
+                topics: "Elektronika Terapan, Teknik Energi Komputasi, Sistem Informasi Teknik Terintegrasi",
+                months: "Februari, Juni, dan Oktober"
+            },
+            {
+                name: "Agritepa: Jurnal Ilmu dan Teknologi Pertanian",
+                url: "https://jurnal.unived.ac.id/index.php/agritepa",
+                sintaUrl: "https://sinta.kemdikbud.go.id/",
+                categories: ["Teknik"],
+                apc: "Gratis (Qallme)",
+                apcType: "free",
+                apcNote: "Mengadopsi Standar Diamond Open Access (Bebas Biaya).",
+                scopes: ["Agricultural Food Technology", "Agricultural Socio-Economics and Agribusiness"],
+                topics: "Teknologi Pangan Terapan, Komputasi Pertanian, Manajemen Agribisnis",
+                months: "Juni, Desember"
+            },
+            {
+                name: "JURNAL MANAJEMEN (LPP Munsersa)",
+                url: "https://e-jurnal.lppmunsera.org/index.php/JM",
+                sintaUrl: "https://sinta.kemdikbud.go.id/",
+                categories: ["Sosial", "Sistem Informasi"],
+                apc: "Gratis (Qallme)",
+                apcType: "free",
+                apcNote: "Bebas biaya penerbitan pada periode pemantauan ini.",
+                scopes: ["Human Resources Management", "Marketing", "Finance Management"],
+                topics: "Manajemen Keuangan Digital, E-Marketing, Sistem Informasi SDM Perusahaan",
+                months: "Januari, Juli"
+            }
+        ];
+
+        let activeCategory = 'all';
+
+        function renderJournalCards(items) {
+            const gridContainer = document.getElementById('journalGrid');
+            gridContainer.innerHTML = '';
+
+            if (items.length === 0) {
+                gridContainer.innerHTML = `<p style="grid-column: 1/-1; text-align:center; padding:50px; color:var(--text-muted); font-weight:600;">⚠️ Maaf, naskah jurnal dengan kriteria tersebut tidak ditemukan dalam database PKL.</p>`;
+                return;
+            }
+
+            items.forEach(journal => {
+                const card = document.createElement('div');
+                card.className = 'journal-card';
+                
+                const apcBadgeClass = journal.apcType === 'free' ? 'apc-free' : 'apc-paid';
+                const processedScopes = journal.scopes.map(sc => `<span class="scope-tag">${sc}</span>`).join('');
+
+                card.innerHTML = `
+                    <div>
+                        <div class="journal-sinta">Akreditasi Terdaftar SINTA 4</div>
+                        <h3 class="journal-title">${journal.name}</h3>
+                        
+                        <div class="journal-info-item">
+                            <strong>Fokus & Ruang Lingkup (Scope):</strong>
+                            <div class="scope-tags">${processedScopes}</div>
+                        </div>
+
+                        <div class="journal-info-item">
+                            <strong>Informasi Biaya (APC):</strong>
+                            <span class="apc-badge ${apcBadgeClass}">${journal.apc}</span>
+                            <p style="font-size:0.8rem; color:var(--text-muted); margin-top:5px;">💡 ${journal.apcNote}</p>
+                        </div>
+
+                        <div class="journal-info-item">
+                            <strong>Kecocokan Topik Riset Rumpun:</strong>
+                            <p style="font-size:0.85rem; font-weight:500; color:var(--text-light);">${journal.topics}</p>
+                        </div>
+
+                        <div class="journal-info-item">
+                            <strong>Periodisitas Bulan Terbitan:</strong>
+                            <p style="font-size:0.85rem; font-style:italic; color:var(--text-muted);">📆 ${journal.months}</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="verification-text">
+                            🔍 Terakhir perlu diverifikasi: Periksa kembali sebelum submit.
+                        </div>
+                        <div class="journal-actions">
+                            <a href="${journal.url}" target="_blank" class="btn-sm btn-visit">Kunjungi Jurnal ↗</a>
+                            <a href="${journal.sintaUrl}" target="_blank" class="btn-sm btn-sinta">Cek SINTA 📊</a>
+                        </div>
+                    </div>
+                `;
+                gridContainer.appendChild(card);
+            });
+        }
+
+        function filterJournals() {
+            const queryText = document.getElementById('searchInput').value.toLowerCase();
+            
+            const dynamicFiltered = journalDatabase.filter(data => {
+                const textSearchMatch = data.name.toLowerCase().includes(queryText) || 
+                                       data.topics.toLowerCase().includes(queryText) ||
+                                       data.scopes.some(sc => sc.toLowerCase().includes(queryText));
+                                       
+                const categorySelectionMatch = (activeCategory === 'all') || data.categories.includes(activeCategory);
+                
+                return textSearchMatch && categorySelectionMatch;
+            });
+
+            renderJournalCards(dynamicFiltered);
+        }
+
+        function filterCategory(categoryName, btnElement) {
+            activeCategory = categoryName;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            btnElement.classList.add('active');
+            filterJournals();
+        }
+
+        function toggleDarkMode() {
+            document.body.classList.toggle('light-mode');
+        }
+
+        // Back to top implementation
+        const bttBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                bttBtn.classList.add('show');
+            } else {
+                bttBtn.classList.remove('show');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Render perdana data saat halaman dibuka
+        renderJournalCards(journalDatabase);
+    </script>
+</body>
+</html>
